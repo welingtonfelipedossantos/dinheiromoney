@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>Nexus Pay — Painel de Vendas</title>
+<meta name="description" content="Demonstração visual de painel financeiro — dados simulados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== TELA DE CARREGAMENTO ===================== -->
+<div id="loading-screen" aria-hidden="false">
+  <div class="loader-content">
+    <div class="loader-mark">
+      <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+        <path d="M24 4 L42 14 V34 L24 44 L6 34 V14 Z" stroke="url(#g1)" stroke-width="2.2"/>
+        <path d="M16 24 L22 30 L33 18" stroke="url(#g1)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="48" y2="48">
+            <stop offset="0%" stop-color="#34D399"/>
+            <stop offset="100%" stop-color="#FBBF24"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="loader-word">NEXUS<span>PAY</span></div>
+    <div class="loader-bar"><span></span></div>
+    <p class="loader-status" id="loader-status">Conectando ao servidor seguro…</p>
+  </div>
+</div>
+
+<!-- ===================== FAIXA DE DEMONSTRAÇÃO ===================== -->
+
+
+<div class="app-shell">
+
+  <!-- ===================== TOPO ===================== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 48 48" width="22" height="22" fill="none">
+          <path d="M24 4 L42 14 V34 L24 44 L6 34 V14 Z" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M16 24 L22 30 L33 18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="brand-name">Nexus<b>Pay</b></span>
+    </div>
+
+    <div class="topbar-right">
+      <div class="clock-chip" id="clock-chip">
+        <span class="clock-dot"></span>
+        <span id="clock-time">--:--:--</span>
+        <span class="clock-date" id="clock-date">-- --- ----</span>
+      </div>
+      <button class="icon-btn" id="refresh-btn" title="Atualizar dados" aria-label="Atualizar dados">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+      </button>
+      <div class="avatar">MS</div>
+    </div>
+
+<button onclick="mandarPix()">Mandar PIX</button>
+
+<script src="notificacao.js"></script>
+
+<script>
+pedirPermissao();
+
+function mandarPix() {
+    let nome = prompt("Nome:");
+    let valor = prompt("Valor:");
+
+    enviarNotificacao(nome, valor);
+}
+</script>
+
+  </header>
+
+  <main class="layout">
+
+    <!-- ===================== HERO: SALDO ===================== -->
+    <section class="hero-balance glass">
+      <div class="hero-glow"></div>
+      <div class="hero-top">
+        <span class="eyebrow">Saldo disponível</span>
+        <span class="growth-pill" id="growth-pill">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+          <span id="growth-value">+0,0%</span>
+        </span>
+      </div>
+
+      <div class="hero-amount">
+        <span class="currency">R$</span>
+        <span id="balance-value">0,00</span>
+      </div>
+      <p class="hero-sub">Atualizado <span id="balance-updated">agora mesmo</span> · conta digital protegida</p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-modal="modal-pix">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 12l10 10 10-10z"></path></svg>
+          Fazer PIX
+        </button>
+        <button class="btn btn-ghost" data-modal="modal-sacar">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2.5"></rect><path d="M2 10h20"></path><circle cx="12" cy="14.5" r="2"></circle></svg>
+          Sacar dinheiro
+        </button>
+        <button class="btn btn-ghost" data-modal="modal-historico">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"></path><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"></path><path d="M12 7v5l4 2"></path></svg>
+          Histórico
+        </button>
+        <button class="btn btn-icon-only" id="refresh-btn-2" title="Atualizar dados" aria-label="Atualizar dados">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== CARDS DE ESTATÍSTICA ===================== -->
+    <section class="stats-grid">
+
+      <article class="stat-card glass">
+        <div class="stat-icon icon-emerald">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+        </div>
+        <span class="stat-label">Faturamento total</span>
+        <span class="stat-value" id="stat-total">R$ 0,00</span>
+        <span class="stat-foot">desde o início da operação</span>
+      </article>
+
+      <article class="stat-card glass">
+        <div class="stat-icon icon-amber">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        </div>
+        <span class="stat-label">Faturamento de hoje</span>
+        <span class="stat-value" id="stat-today">R$ 0,00</span>
+        <span class="stat-foot" id="stat-today-foot">0 vendas no dia</span>
+      </article>
+
+      <article class="stat-card glass">
+        <div class="stat-icon icon-sky">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><path d="M20 8v6M23 11h-6"></path></svg>
+        </div>
+        <span class="stat-label">Quantidade de vendas</span>
+        <span class="stat-value" id="stat-sales-count">0</span>
+        <span class="stat-foot">pedidos confirmados hoje</span>
+      </article>
+
+      <article class="stat-card glass goal-card">
+        <div class="stat-icon icon-violet">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+        </div>
+        <span class="stat-label">Meta diária</span>
+        <div class="goal-row">
+          <span class="stat-value" id="goal-percent">0%</span>
+          <span class="goal-target" id="goal-target">de R$ 5.000,00</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="goal-fill"></div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ===================== GRÁFICO + FEED ===================== -->
+    <section class="content-grid">
+
+      <article class="chart-card glass">
+        <div class="card-head">
+          <div>
+            <h2>Crescimento do faturamento</h2>
+            <p>Últimas 12 horas de operação</p>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-dot"></span> Faturamento acumulado
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg id="chart-svg" viewBox="0 0 640 220" preserveAspectRatio="none" aria-label="Gráfico de crescimento do faturamento">
+            <defs>
+              <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#34D399" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g id="chart-grid"></g>
+            <path id="chart-area" fill="url(#areaGradient)" stroke="none"></path>
+            <path id="chart-line" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle id="chart-dot" r="4.5" fill="#0B1410" stroke="#34D399" stroke-width="2.5"></circle>
+          </svg>
+        </div>
+      </article>
+
+      <article class="feed-card glass">
+        <div class="card-head">
+          <div>
+            <h2>Últimas vendas</h2>
+            <p>Em tempo real</p>
+          </div>
+          <span class="live-pill"><span class="live-dot"></span> Ao vivo</span>
+        </div>
+        <ul class="sales-feed" id="sales-feed"></ul>
+      </article>
+
+    </section>
+
+  </main>
+</div>
+
+<!-- ===================== TOASTS / NOTIFICAÇÕES ===================== -->
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+<!-- ===================== MODAL: PIX ===================== -->
+<div class="modal-overlay" id="modal-pix" aria-hidden="true">
+  <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="pix-title">
+    <button class="modal-close" data-close>&times;</button>
+    <div class="modal-icon icon-emerald">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 12l10 10 10-10z"></path></svg>
+    </div>
+    <h3 id="pix-title">Fazer PIX</h3>
+    <p class="modal-sub">Transferência instantânea simulada. Nenhum valor real será movido.</p>
+
+    <form id="form-pix" novalidate>
+      <label class="field">
+        <span>Valor (R$)</span>
+        <input type="text" inputmode="decimal" id="pix-valor" placeholder="0,00" required>
+      </label>
+      <label class="field">
+        <span>Chave PIX (CPF, e-mail, telefone ou aleatória)</span>
+        <input type="text" id="pix-chave" placeholder="Digite a chave PIX" required>
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Confirmar PIX</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== MODAL: SACAR ===================== -->
+<div class="modal-overlay" id="modal-sacar" aria-hidden="true">
+  <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="sacar-title">
+    <button class="modal-close" data-close>&times;</button>
+    <div class="modal-icon icon-amber">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2.5"></rect><path d="M2 10h20"></path><circle cx="12" cy="14.5" r="2"></circle></svg>
+    </div>
+    <h3 id="sacar-title">Sacar dinheiro</h3>
+    <p class="modal-sub">Solicitação de saque simulada para fins de demonstração.</p>
+
+    <div class="balance-box">
+      <span>Saldo disponível</span>
+      <strong id="sacar-saldo">R$ 0,00</strong>
+    </div>
+
+    <form id="form-sacar" novalidate>
+      <label class="field">
+        <span>Valor a sacar (R$)</span>
+        <input type="text" inputmode="decimal" id="sacar-valor" placeholder="0,00" required>
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Solicitar saque</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== MODAL: HISTÓRICO ===================== -->
+<div class="modal-overlay" id="modal-historico" aria-hidden="true">
+  <div class="modal glass modal-wide" role="dialog" aria-modal="true" aria-labelledby="historico-title">
+    <button class="modal-close" data-close>&times;</button>
+    <div class="modal-icon icon-sky">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"></path><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"></path><path d="M12 7v5l4 2"></path></svg>
+    </div>
+    <h3 id="historico-title">Histórico completo de vendas</h3>
+    <p class="modal-sub">Todas as transações simuladas desde a abertura do painel.</p>
+    <ul class="sales-feed sales-feed-modal" id="sales-feed-modal"></ul>
+  </div>
+</div>
+
+<!-- ===================== MODAL: CONFIRMAÇÃO ===================== -->
+<div class="modal-overlay" id="modal-confirm" aria-hidden="true">
+  <div class="modal glass modal-confirm" role="dialog" aria-modal="true">
+    <div class="confirm-check" id="confirm-icon">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </div>
+    <h3 id="confirm-title">Operação confirmada</h3>
+    <p class="modal-sub" id="confirm-text">Tudo certo por aqui.</p>
+    <button class="btn btn-primary btn-block" data-close>Concluir</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+<script src="notificacao.js"></script>
+
+<script>
+pedirPermissao();
+
+function mandarPix() {
+    let nome = prompt("Digite o nome:");
+    let valor = prompt("Digite o valor:");
+
+    if (nome && valor) {
+        enviarNotificacao(nome, valor);
+    }
+}
+</script>
+
+</body>
+</html>
